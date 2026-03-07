@@ -18,6 +18,8 @@ Make sure that you also have the necessary packages cloned in the `src/` directo
 Before building, you should also install any remaining dependencies specified in the packages' `package.xml` files using `rosdep`:
 
 ```bash
+# Initialize rosdep (only needed once per machine)
+sudo rosdep init
 rosdep update
 rosdep install --from-paths src --ignore-src -r -y
 ```
