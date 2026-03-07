@@ -15,12 +15,19 @@ sudo apt install ros-jazzy-leo-simulator
 
 Make sure that you also have the necessary packages cloned in the `src/` directory of your workspace (such as `leo_simulator-ros2`, which is a work in progress).
 
+Before building, you should also install any remaining dependencies specified in the packages' `package.xml` files using `rosdep`:
+
+```bash
+rosdep update
+rosdep install --from-paths src --ignore-src -r -y
+```
+
 ## Building the Workspace
 
 Once your dependencies are installed, you can build the workspace using `colcon`. Navigate to the root of the workspace (where the `src/` directory is located) and run:
 
 ```bash
-colcon build
+colcon build --symlink-install
 ```
 
 After a successful build, source the newly built workspace:
